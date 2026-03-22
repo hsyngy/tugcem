@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tuğçe İçin ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #ffc0cb; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        /* Giriş Ekranı */
+        #intro-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #ffb3ba;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeOut 1s ease 2.5s forwards;
+        }
+
+        .intro-text {
+            font-size: clamp(60px, 15vw, 150px); 
+            color: white;
+            font-weight: 900;
+            text-align: center;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: heartBeat 1.5s infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        /* Ana Kart */
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .gif-container {
+            width: 100%;
+            height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .gif-container img {
+            max-width: 180px;
+            max-height: 180px;
+            border-radius: 15px;
+        }
+
+        h1 { 
+            color: #ff4d4d; 
+            font-size: 1.3rem; 
+            margin-bottom: 25px; 
+            min-height: 60px;
+            line-height: 1.4;
+        }
+
+        .buttons-wrapper {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 60px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .yes-btn { background-color: #4caf50; color: white; min-width: 100px; }
+        .no-btn { background-color: #f44336; color: white; min-width: 100px; }
+
+        .final-message-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+        }
+        .final-text { color: #ff4d4d; font-weight: bold; font-size: 1.2rem; }
+        .names-text { 
+            color: #ff1a1a; 
+            font-weight: 900; 
+            font-size: 1.5rem; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro-screen">
+        <div class="intro-text">TUĞÇE ♥</div>
+    </div>
+
+    <div class="card">
+        <div class="gif-container">
+            <img id="mainGif" src="https://media1.tenor.com/m/72tHPLSPbiIAAAAC/heart-bunny-kiss.gif" alt="Gif">
+        </div>
+        
+        <h1 id="question">Seni Özlediğimi Biliyorsun Değil Mi?</h1>
+
+        <div class="buttons-wrapper" id="btnArea">
+            <button class="btn yes-btn" onclick="handleYes()">Evet</button>
+            <button class="btn no-btn" id="noBtn">Hayır</button>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 0;
+        const questionText = document.getElementById('question');
+        const noBtn = document.getElementById('noBtn');
+        const mainGif = document.getElementById('mainGif');
+
+        const content = [
+            {
+                q: "Önceden de Seni İstiyordum Biliyorsun Değil Mi?",
+                g: "https://media1.tenor.com/m/72tHPLSPbiIAAAAC/heart-bunny-kiss.gif"
+            },
+            {
+                q: "Her Zaman Seninleyim Bunu da Biliyor Musun?",
+                g: "https://media.tenor.com/FZclYdjw3m4AAAAi/bubu-dudu-sseeyall.gif"
+            },
+            {
+                q: "Evlilik İçin Kontrat İmzalamaya Ne Dersin?",
+                g: "https://media1.tenor.com/m/m_Hv11TcROwAAAAC/love-you-love.gif"
+            }
+        ];
+
+        function handleYes() {
+            resetNoBtn(); // Her "Evet"te butonu yerine çekiyoruz
+
+            if (currentStep < content.length) {
+                questionText.innerText = content[currentStep].q;
+                mainGif.src = content[currentStep].g;
+                currentStep++;
+            } else {
+                launchConfetti();
+                questionText.innerHTML = `
+                    <div class="final-message-container">
+                        <span class="final-text">O Zaman Artık Müstakbel Karımsın ♥</span>
+                        <span class="names-text">Tuğçe Günay & Hüseyin Günay</span>
+                    </div>
+                `;
+                mainGif.src = "https://media1.tenor.com/m/adNdNxSschkAAAAC/peach-goma-goma-peach.gif";
+                document.getElementById('btnArea').style.display = 'none';
+            }
+        }
+
+        function launchConfetti() {
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+              if (timeLeft <= 0) return clearInterval(interval);
+
+              var particleCount = 50 * (timeLeft / duration);
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+
+        const moveBtn = () => {
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+            const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(10, Math.floor(Math.random() * maxY));
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.zIndex = '9999';
+        };
+
+        function resetNoBtn() {
+            // Butonun tüm kaçış stillerini sıfırlayıp yerine döndürüyoruz
+            noBtn.style.position = 'static';
+            noBtn.style.left = 'auto';
+            noBtn.style.top = 'auto';
+            noBtn.style.zIndex = 'auto';
+        }
+
+        noBtn.addEventListener('mouseover', moveBtn);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveBtn();
+        });
+    </script>
+</body>
+</html>
